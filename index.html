@@ -708,13 +708,90 @@
   }
   .footer-links a:hover { color: var(--text); }
 
-  /* ─── MOBILE ─────────────────────────────────────────────── */
+  /* ─── HAMBURGER BUTTON ───────────────────────────────────── */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; align-items: center;
+    gap: 5px; width: 40px; height: 40px;
+    background: none; border: none; padding: 4px;
+    z-index: 600; flex-shrink: 0;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 1.5px;
+    background: var(--text);
+    transition: transform .35s var(--ease-out), opacity .2s, background .2s;
+    transform-origin: center;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  /* ─── MOBILE MENU ─────────────────────────────────────────── */
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 490;
+    background: rgba(5,6,15,.97);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center; gap: 4px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .35s var(--ease-out);
+    backdrop-filter: blur(16px);
+    padding: 80px 32px 40px;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--ff-display);
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 800; letter-spacing: -.03em;
+    color: var(--text-2);
+    transition: color .2s;
+    padding: 10px 0;
+    opacity: 0; transform: translateY(20px);
+    transition: color .2s, opacity .4s var(--ease-out), transform .4s var(--ease-out);
+  }
+  .mobile-menu.open a { opacity: 1; transform: translateY(0); }
+  .mobile-menu.open a:nth-child(1) { transition-delay: .05s; }
+  .mobile-menu.open a:nth-child(2) { transition-delay: .10s; }
+  .mobile-menu.open a:nth-child(3) { transition-delay: .15s; }
+  .mobile-menu.open a:nth-child(4) { transition-delay: .20s; }
+  .mobile-menu.open a:nth-child(5) { transition-delay: .25s; }
+  .mobile-menu a:hover { color: var(--text); }
+  .mobile-menu .mobile-cta {
+    margin-top: 24px;
+    background: var(--accent); color: #fff !important;
+    padding: 14px 40px; border-radius: 2px;
+    font-size: 1rem !important;
+    letter-spacing: .04em;
+  }
+  .mobile-menu-divider {
+    width: 40px; height: 1px;
+    background: var(--border-2);
+    margin: 16px 0;
+    opacity: 0; transition: opacity .4s .1s;
+  }
+  .mobile-menu.open .mobile-menu-divider { opacity: 1; }
+
+  /* ─── TOUCH DEVICE — reset cursor ────────────────────────── */
+  @media (pointer: coarse) {
+    body   { cursor: auto; }
+    a      { cursor: auto; }
+    button { cursor: pointer; }
+    #c-glow, #c-ring, #c-dot { display: none !important; }
+  }
+
+  /* ─── TABLET / MOBILE  ≤ 900px ───────────────────────────── */
   @media (max-width: 900px) {
     nav { padding: 18px 24px; }
     nav.solid { padding: 12px 24px; }
     .nav-links { display: none; }
-    .hero { padding: 0 24px 56px; }
+    .nav-hamburger { display: flex; }
+
+    .hero { padding: 0 24px 72px; }
     .hero::before { left: 24px; right: 24px; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 100px; }
+    .hero-bottom { grid-template-columns: 1fr; gap: 28px; }
+    .hero-actions { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+    .hero-scroll { bottom: 20px; }
+
     .section { padding: 80px 24px; }
     .about-grid { grid-template-columns: 1fr; gap: 48px; }
     .skills-panel { position: static; }
@@ -724,6 +801,32 @@
     .contact-grid { grid-template-columns: 1fr; }
     .form-row-2 { grid-template-columns: 1fr; }
     footer { padding: 24px; }
+
+    .contact-big { font-size: clamp(2.8rem, 10vw, 5rem); }
+  }
+
+  /* ─── SMALL PHONES  ≤ 480px ──────────────────────────────── */
+  @media (max-width: 480px) {
+    .hero { padding: 0 20px 64px; }
+    .hero::before { left: 20px; right: 20px; }
+    .hero-name { letter-spacing: -.03em; }
+    .hero-tagline { font-size: .7rem; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+
+    .section { padding: 64px 20px; }
+    .section-num { margin-bottom: 36px; }
+
+    .svc-card { padding: 28px 24px; }
+    .proj-card { padding: 24px 20px; }
+    .proj-preview { height: 130px; }
+
+    .contact-big { font-size: clamp(2.2rem, 9vw, 3.5rem); }
+    .contact-sub { font-size: .72rem; }
+
+    nav { padding: 16px 20px; }
+    footer { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-links { gap: 16px; flex-wrap: wrap; }
   }
   </style>
 </head>
@@ -748,7 +851,20 @@
       <li><a href="#education">Educación</a></li>
       <li><a href="#contact" class="nav-cta">Contactar</a></li>
     </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <!-- ─── MOBILE MENU ──────────────────────────────────────── -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <a href="#about"    class="mobile-link">Sobre mí</a>
+    <a href="#services" class="mobile-link">Servicios</a>
+    <a href="#projects" class="mobile-link">Proyectos</a>
+    <a href="#education" class="mobile-link">Educación</a>
+    <div class="mobile-menu-divider"></div>
+    <a href="#contact"  class="mobile-link mobile-cta">Contactar</a>
+  </div>
 
   <!-- ─── HERO ─────────────────────────────────────────────── -->
   <header class="hero">
@@ -1271,28 +1387,52 @@ schedule.<span class="fn">every</span>().<span class="fn">monday</span>.<span cl
 
   <!-- ─── SCRIPT ────────────────────────────────────────────── -->
   <script>
-  /* ── CURSOR ──────────────────────────────────────────────── */
+  /* ── CURSOR (solo pointer fino / desktop) ────────────────── */
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
   const cglow = document.getElementById('c-glow');
   const cring = document.getElementById('c-ring');
   const cdot  = document.getElementById('c-dot');
-  let mx = innerWidth/2, my = innerHeight/2;
-  let gx = mx, gy = my, rx = mx, ry = my;
 
-  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  if (!isTouch) {
+    let mx = innerWidth/2, my = innerHeight/2;
+    let gx = mx, gy = my, rx = mx, ry = my;
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    (function loop() {
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      gx += (mx - gx) * .06; gy += (my - gy) * .06;
+      cring.style.left = rx + 'px'; cring.style.top = ry + 'px';
+      cglow.style.left = gx + 'px'; cglow.style.top = gy + 'px';
+      cdot.style.left  = mx + 'px'; cdot.style.top  = my + 'px';
+      requestAnimationFrame(loop);
+    })();
+  }
 
-  (function loop() {
-    rx += (mx - rx) * .16; ry += (my - ry) * .16;
-    gx += (mx - gx) * .06; gy += (my - gy) * .06;
-    cring.style.left = rx + 'px'; cring.style.top = ry + 'px';
-    cglow.style.left = gx + 'px'; cglow.style.top = gy + 'px';
-    cdot.style.left  = mx + 'px'; cdot.style.top  = my + 'px';
-    requestAnimationFrame(loop);
-  })();
+  /* ── HAMBURGER MENU ───────────────────────────────────────── */
+  const hamburger  = document.getElementById('nav-hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
 
-  document.querySelectorAll('a, button, .skill-row, .svc-card, .proj-card, .cert-item, .highlight').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('c-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('c-hover'));
+  function toggleMenu(open) {
+    hamburger.classList.toggle('open', open);
+    mobileMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    mobileMenu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', () => {
+    toggleMenu(!mobileMenu.classList.contains('open'));
   });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  if (!isTouch) {
+    document.querySelectorAll('a, button, .skill-row, .svc-card, .proj-card, .cert-item, .highlight').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('c-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('c-hover'));
+    });
+  }
 
   /* ── NAVBAR ──────────────────────────────────────────────── */
   const nav = document.getElementById('nav');
@@ -1311,7 +1451,7 @@ schedule.<span class="fn">every</span>().<span class="fn">monday</span>.<span cl
   document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revObs.observe(el));
 
   /* ── MAGNETIC BUTTON ─────────────────────────────────────── */
-  document.querySelectorAll('.magnetic').forEach(btn => {
+  if (!isTouch) document.querySelectorAll('.magnetic').forEach(btn => {
     btn.addEventListener('mousemove', e => {
       const r  = btn.getBoundingClientRect();
       const dx = e.clientX - r.left - r.width  / 2;
@@ -1326,14 +1466,16 @@ schedule.<span class="fn">every</span>().<span class="fn">monday</span>.<span cl
   });
 
   /* ── HERO PARALLAX ───────────────────────────────────────── */
-  const mesh = document.querySelector('.hero-mesh');
-  addEventListener('scroll', () => {
-    if (scrollY < innerHeight)
-      mesh.style.transform = `translateY(${scrollY * .22}px) scale(1.08)`;
-  }, { passive: true });
+  if (!isTouch) {
+    const mesh = document.querySelector('.hero-mesh');
+    addEventListener('scroll', () => {
+      if (scrollY < innerHeight)
+        mesh.style.transform = `translateY(${scrollY * .22}px) scale(1.08)`;
+    }, { passive: true });
+  }
 
   /* ── CARD TILT ───────────────────────────────────────────── */
-  document.querySelectorAll('.proj-card').forEach(card => {
+  if (!isTouch) document.querySelectorAll('.proj-card').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r  = card.getBoundingClientRect();
       const dx = (e.clientX - r.left  - r.width  / 2) / (r.width  / 2);
