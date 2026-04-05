@@ -21,8 +21,8 @@
     --border:   #181c35;
     --border-2: #222648;
     --text:     #e8edf8;
-    --text-2:   #4e5a80;
-    --text-3:   #262d4a;
+    --text-2:   #8b9dc8;
+    --text-3:   #4e5a80;
     --accent:   #4f8ef7;
     --accent-2: #93c5fd;
     --accent-dim:  rgba(79,142,247,.09);
@@ -201,7 +201,7 @@
   .hero-name .line-1 { display: block; opacity: 0; animation: slideUp .8s var(--ease-out) .5s both; }
   .hero-name .line-2 {
     display: block;
-    -webkit-text-stroke: 1px rgba(237,232,223,.25);
+    -webkit-text-stroke: 1px rgba(237,232,223,.65);
     color: transparent;
     opacity: 0; animation: slideUp .8s var(--ease-out) .65s both;
   }
@@ -224,7 +224,44 @@
     color: var(--text-2); letter-spacing: .06em; text-transform: uppercase;
     max-width: 380px; line-height: 1.7;
   }
-  .hero-tagline strong { color: var(--accent); font-weight: 400; }
+  .hero-tagline strong {
+    background: linear-gradient(90deg, var(--accent) 0%, #93c5fd 45%, #fff 58%, #93c5fd 72%, var(--accent) 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+    animation: kwShimmer 3s linear infinite;
+  }
+  @keyframes kwShimmer {
+    from { background-position: 250% center; }
+    to   { background-position: -250% center; }
+  }
+  .tl-line {
+    display: block;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: tlIn .55s var(--ease-out) var(--tl-d, 1s) both;
+  }
+  @keyframes tlIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .tl-cursor {
+    display: inline-block;
+    width: 1.5px; height: .8em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: middle;
+    box-shadow: 0 0 6px var(--accent);
+    animation: tlBlink 1s step-end infinite;
+    animation-delay: 1.8s;
+    opacity: 0;
+  }
+  @keyframes tlBlink {
+    0%  { opacity: 1; }
+    50% { opacity: 0; }
+    100%{ opacity: 1; }
+  }
 
   .hero-actions { display: flex; gap: 16px; flex-shrink: 0; align-items: center; }
 
@@ -307,7 +344,7 @@
     letter-spacing: -.03em;
   }
   .section-title .dim {
-    -webkit-text-stroke: 1px var(--border-2);
+    -webkit-text-stroke: 1px rgba(237,232,223,.45);
     color: transparent;
   }
 
@@ -614,7 +651,7 @@
     margin-bottom: 4px;
   }
   .contact-big .dim {
-    -webkit-text-stroke: 1px var(--border-2);
+    -webkit-text-stroke: 1px rgba(237,232,223,.45);
     color: transparent;
   }
   .contact-sub {
@@ -699,7 +736,25 @@
     font-family: var(--ff-mono); font-size: .65rem;
     color: var(--text-3); letter-spacing: .06em;
   }
-  .footer-copy span { color: var(--accent); }
+  .footer-copy span {
+    background: linear-gradient(
+      90deg,
+      var(--accent) 0%,
+      #93c5fd 40%,
+      #fff 55%,
+      #93c5fd 70%,
+      var(--accent) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: nameShimmer 3s linear infinite;
+  }
+  @keyframes nameShimmer {
+    from { background-position: 200% center; }
+    to   { background-position: -200% center; }
+  }
   .footer-links { display: flex; gap: 24px; }
   .footer-links a {
     font-family: var(--ff-mono); font-size: .65rem;
@@ -885,9 +940,9 @@
 
     <div class="hero-bottom">
       <p class="hero-tagline">
-        Desarrolladora web &amp; analista de datos Jr —
-        construyo <strong>apps web</strong>, <strong>automatizaciones con IA</strong>
-        y dashboards eficientes.
+        <span class="tl-line" style="--tl-d:1.0s">Desarrolladora web &amp; analista de datos Jr —</span>
+        <span class="tl-line" style="--tl-d:1.18s">construyo <strong>apps web</strong>, <strong>automatizaciones con IA</strong></span>
+        <span class="tl-line" style="--tl-d:1.36s">y dashboards eficientes.<span class="tl-cursor"></span></span>
       </p>
       <div class="hero-actions">
         <a href="#projects" class="btn-primary magnetic">
