@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Itzel Ortiz — Desarrolladora Web & Analista de Datos</title>
   <meta name="description" content="Desarrolladora web y analista de datos Jr. Construyo aplicaciones web, automatizaciones con IA y dashboards desde Oaxaca, México." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2305060f'/><text x='16' y='23' font-family='Arial,sans-serif' font-weight='900' font-size='17' fill='%234f8ef7' text-anchor='middle'>Ox</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -579,6 +580,35 @@
   }
   .proj-status.done { color: #22c55e; }
   .proj-status.wip  { color: var(--accent); }
+  .proj-status.sale { color: #f59e0b; }
+
+  /* Dual-preview Xitro (web + móvil) */
+  .proj-preview--dual {
+    height: auto;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 8px;
+    margin-bottom: 28px;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+  .proj-preview-slot {
+    background: var(--bg-1);
+    border: 1px dashed var(--border-2);
+    border-radius: 2px;
+    min-height: 140px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 10px; color: var(--text-3);
+    transition: border-color .3s;
+    overflow: hidden; position: relative;
+  }
+  .proj-card:hover .proj-preview-slot { border-color: var(--accent); }
+  .slot-label {
+    font-family: var(--ff-mono); font-size: .58rem;
+    letter-spacing: .1em; text-transform: uppercase;
+  }
 
   /* ─── EDUCATION / CERTS ──────────────────────────────────── */
   .two-col {
@@ -1106,149 +1136,168 @@
         Lo que he<br>
         <span class="dim">construido</span>
       </h2>
+      <p class="reveal" style="margin-top:16px; font-size:.88rem; color:var(--text-2); max-width:660px; line-height:1.85;">
+        Seis sistemas reales, terminados y en operación. Cada uno puede adquirirse, personalizarse con tu marca y desplegarse en tu propio servidor.
+        <a href="#contact" style="color:var(--accent); border-bottom:1px solid rgba(79,142,247,.35); transition:border-color .2s;">Consulta precio y condiciones →</a>
+      </p>
 
       <div class="projects-grid">
 
-        <!-- Project 1 -->
+        <!-- 1 · Gestión de Concursos -->
         <div class="proj-card reveal">
           <div class="proj-preview">
             <div class="proj-code">
-<span class="cm">// Sistema Web de Gestión — Laravel MVC</span>
-<span class="kw">class</span> <span class="fn">UserController</span> <span class="kw">extends</span> Controller {
-  <span class="kw">public function</span> <span class="fn">store</span>(Request $req) {
-    $req-><span class="fn">validate</span>([
-      <span class="str">'name'</span>  => <span class="str">'required|string'</span>,
-      <span class="str">'email'</span> => <span class="str">'required|unique:users'</span>,
-    ]);
-    <span class="fn">User</span>::<span class="fn">create</span>($req-><span class="fn">all</span>());
-    <span class="kw">return</span> <span class="fn">redirect</span>()-><span class="fn">route</span>(<span class="str">'users.index'</span>);
+<span class="cm">// Gestión de Concursos · Laravel MVC</span>
+<span class="kw">class</span> <span class="fn">ConcursoController</span> <span class="kw">extends</span> Controller {
+  <span class="kw">public function</span> <span class="fn">registrar</span>(Request $req) {
+    $p = Participante::<span class="fn">create</span>($req-><span class="fn">validated</span>());
+    Juez::<span class="fn">asignarAl</span>($p, $req->juez_ids);
+    <span class="fn">Constancia</span>::<span class="fn">generarPDF</span>($p);
+    <span class="kw">return</span> <span class="fn">redirect</span>()-><span class="fn">back</span>()
+      -><span class="fn">with</span>(<span class="str">'ok'</span>, <span class="str">'Registrado correctamente'</span>);
   }
 }
             </div>
           </div>
-          <div class="proj-year">2024</div>
-          <h3 class="proj-title">Sistema Web de Gestión</h3>
-          <p class="proj-desc">Aplicación web con arquitectura MVC completa. Autenticación de usuarios, CRUD y panel de administración con MySQL.</p>
+          <div class="proj-year">2025</div>
+          <h3 class="proj-title">Plataforma para Gestión de Concursos</h3>
+          <p class="proj-desc">Administra concursos de principio a fin desde un solo panel. Registra participantes, asigna jueces por categoría, lleva el control de cada evento y genera constancias oficiales en PDF con un solo clic. Ideal para instituciones educativas, organizaciones culturales y dependencias de gobierno.</p>
           <div class="proj-stack">
             <span class="tag hl">Laravel</span>
             <span class="tag">PHP</span>
             <span class="tag">MySQL</span>
             <span class="tag">Bootstrap</span>
-            <span class="tag">Blade</span>
+            <span class="tag">TCPDF</span>
           </div>
           <div class="proj-footer">
-            <a href="https://github.com/ItzelOrtix" target="_blank" rel="noopener" class="proj-link">
-              Ver en GitHub
+            <a href="#contact" class="proj-link">
+              Solicitar información
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <span class="proj-status done">Completado</span>
+            <span class="proj-status sale">En venta</span>
           </div>
         </div>
 
-        <!-- Project 2 -->
+        <!-- 2 · Cotizador Motif -->
         <div class="proj-card reveal" style="transition-delay:.1s">
           <div class="proj-preview">
-            <div class="proj-code">
-<span class="cm"># Dashboard de análisis de ventas</span>
-<span class="kw">import</span> pandas <span class="kw">as</span> pd
-<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
-
-df = pd.<span class="fn">read_csv</span>(<span class="str">'ventas.csv'</span>, parse_dates=[<span class="str">'fecha'</span>])
-monthly = df.<span class="fn">resample</span>(<span class="str">'ME'</span>, on=<span class="str">'fecha'</span>)[<span class="str">'total'</span>].<span class="fn">sum</span>()
-
-monthly.<span class="fn">plot</span>(kind=<span class="str">'bar'</span>, color=<span class="str">'#f0a020'</span>)
-plt.<span class="fn">title</span>(<span class="str">'Ventas mensuales'</span>)
-plt.<span class="fn">tight_layout</span>()
-plt.<span class="fn">savefig</span>(<span class="str">'reporte.png'</span>)
-            </div>
+            <img src="Motif.png" alt="Cotizador Motif" style="width:100%;height:100%;object-fit:cover;object-position:top;">
           </div>
-          <div class="proj-year">2024</div>
-          <h3 class="proj-title">Dashboard de Análisis de Ventas</h3>
-          <p class="proj-desc">Pipeline de datos en Python que limpia, transforma y visualiza ventas automáticamente. Genera reportes en PDF y Excel con un solo comando.</p>
+          <div class="proj-year">2025</div>
+          <h3 class="proj-title">Motif · Cotizador para Proyectos de Obra</h3>
+          <p class="proj-desc">Deja de perder tiempo elaborando cotizaciones a mano. Motif cuenta con un asistente virtual que guía al usuario paso a paso, gestiona el catálogo completo de insumos y materiales, calcula costos automáticamente y genera documentos profesionales listos para entregar al cliente.</p>
           <div class="proj-stack">
-            <span class="tag hl">Python</span>
-            <span class="tag">Pandas</span>
-            <span class="tag">Matplotlib</span>
-            <span class="tag">openpyxl</span>
+            <span class="tag hl">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Asistente IA</span>
+            <span class="tag">TCPDF</span>
           </div>
           <div class="proj-footer">
-            <a href="https://github.com/ItzelOrtix" target="_blank" rel="noopener" class="proj-link">
-              Ver en GitHub
+            <a href="#contact" class="proj-link">
+              Solicitar información
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <span class="proj-status done">Completado</span>
+            <span class="proj-status sale">En venta</span>
           </div>
         </div>
 
-        <!-- Project 3 -->
+        <!-- 3 · Xitro -->
         <div class="proj-card reveal" style="transition-delay:.15s">
-          <div class="proj-preview">
-            <div class="proj-code">
-<span class="cm">// Chatbot con IA — API OpenAI</span>
-<span class="kw">async function</span> <span class="fn">chat</span>(userMsg) {
-  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/chat'</span>, {
-    method: <span class="str">'POST'</span>,
-    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
-    body: JSON.<span class="fn">stringify</span>({
-      messages: [{ role: <span class="str">'user'</span>, content: userMsg }],
-      model: <span class="str">'gpt-4o-mini'</span>,
-    }),
-  });
-  <span class="kw">const</span> { reply } = <span class="kw">await</span> res.<span class="fn">json</span>();
-  <span class="fn">render</span>(reply);
-}
+          <div class="proj-preview--dual">
+            <div class="proj-preview-slot">
+              <img src="Xitro.jpeg" alt="Xitro Web" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;">
+            </div>
+            <div class="proj-preview-slot">
+              <img src="Xitro movil.png" alt="Xitro Móvil" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;">
             </div>
           </div>
           <div class="proj-year">2025</div>
-          <h3 class="proj-title">Chatbot Inteligente con IA</h3>
-          <p class="proj-desc">Interfaz de chat web integrada con OpenAI para responder preguntas frecuentes con contexto personalizado del negocio.</p>
+          <h3 class="proj-title">Xitro · Control de Finanzas Web y Móvil</h3>
+          <p class="proj-desc">Lleva el control de tus gastos desde cualquier dispositivo. Xitro sincroniza tus movimientos entre la versión web y la app móvil, los categoriza automáticamente, muestra gráficas de análisis por periodo y exporta reportes en PDF para revisiones o declaraciones contables.</p>
           <div class="proj-stack">
-            <span class="tag hl">OpenAI API</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
+            <span class="tag hl">Laravel</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Chart.js</span>
+            <span class="tag">PDF</span>
+            <span class="tag" style="color:#f59e0b;border-color:rgba(245,158,11,.35)">Web + Móvil</span>
           </div>
           <div class="proj-footer">
-            <a href="https://github.com/ItzelOrtix" target="_blank" rel="noopener" class="proj-link">
-              Ver en GitHub
+            <a href="#contact" class="proj-link">
+              Solicitar información
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <span class="proj-status wip">En progreso</span>
+            <span class="proj-status sale">En venta</span>
           </div>
         </div>
 
-        <!-- Project 4 -->
+        <!-- 4 · Medicit -->
         <div class="proj-card reveal" style="transition-delay:.2s">
           <div class="proj-preview">
-            <div class="proj-code">
-<span class="cm"># Bot de reportes automáticos</span>
-<span class="kw">from</span> selenium <span class="kw">import</span> webdriver
-<span class="kw">import</span> smtplib, schedule
-
-<span class="kw">def</span> <span class="fn">weekly_report</span>():
-    data  = <span class="fn">scrape_dashboard</span>()
-    pdf   = <span class="fn">build_pdf</span>(data)
-    <span class="fn">send_email</span>(pdf, recipients=TEAM)
-    <span class="fn">print</span>(<span class="str">f"Reporte enviado: {data['week']}"</span>)
-
-schedule.<span class="fn">every</span>().<span class="fn">monday</span>.<span class="fn">at</span>(<span class="str">"08:00"</span>).<span class="fn">do</span>(weekly_report)
-            </div>
+            <img src="Medicit.jpeg" alt="Medicit" style="width:100%;height:100%;object-fit:cover;object-position:top;">
           </div>
           <div class="proj-year">2025</div>
-          <h3 class="proj-title">Bot de Reportes Automáticos</h3>
-          <p class="proj-desc">Script que extrae datos de dashboards web, genera PDFs y los envía por correo al equipo cada semana sin intervención manual.</p>
+          <h3 class="proj-title">Medicit · Agenda Médica para Consultorios</h3>
+          <p class="proj-desc">Digitaliza la agenda de tu consultorio o clínica en minutos. Medicit gestiona las citas de todos tus médicos, valida disponibilidad en tiempo real, guarda el historial completo de cada paciente y envía recordatorios automáticos para reducir ausencias.</p>
           <div class="proj-stack">
-            <span class="tag hl">Python</span>
-            <span class="tag">Selenium</span>
-            <span class="tag">schedule</span>
-            <span class="tag">SMTP</span>
+            <span class="tag hl">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Bootstrap</span>
           </div>
           <div class="proj-footer">
-            <a href="https://github.com/ItzelOrtix" target="_blank" rel="noopener" class="proj-link">
-              Ver en GitHub
+            <a href="#contact" class="proj-link">
+              Solicitar información
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <span class="proj-status wip">En progreso</span>
+            <span class="proj-status sale">En venta</span>
+          </div>
+        </div>
+
+        <!-- 5 · Citas para Estéticas -->
+        <div class="proj-card reveal" style="transition-delay:.25s">
+          <div class="proj-preview">
+            <img src="Estetica.png" alt="Agenda para Estéticas" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+          </div>
+          <div class="proj-year">2025</div>
+          <h3 class="proj-title">Agenda Digital para Estéticas y Salones</h3>
+          <p class="proj-desc">Tu salón siempre organizado, sin hojas de papel ni confusiones de horario. Registra citas, asigna estilistas según disponibilidad, define tus servicios con duración y precio, y notifica a los clientes automáticamente. Pensado para estéticas y salones de belleza de cualquier tamaño.</p>
+          <div class="proj-stack">
+            <span class="tag hl">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+          <div class="proj-footer">
+            <a href="#contact" class="proj-link">
+              Solicitar información
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-status sale">En venta</span>
+          </div>
+        </div>
+
+        <!-- 6 · Sistema de Ambulancias -->
+        <div class="proj-card reveal" style="transition-delay:.3s">
+          <div class="proj-preview">
+            <img src="Ambulancias.png" alt="Sistema de Ambulancias" style="width:100%;height:100%;object-fit:cover;object-position:top;">
+          </div>
+          <div class="proj-year">2025</div>
+          <h3 class="proj-title">Sistema de Renta y Control de Ambulancias</h3>
+          <p class="proj-desc">Desarrollado a medida para una empresa de servicios médicos de emergencia. Controla la disponibilidad de cada unidad, registra todos los servicios de renta, lleva el historial de traslados y genera reportes de gastos operativos por vehículo para facilitar la administración del negocio.</p>
+          <div class="proj-stack">
+            <span class="tag hl">Laravel</span>
+            <span class="tag">PHP</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+          <div class="proj-footer">
+            <a href="#contact" class="proj-link">
+              Solicitar información
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <span class="proj-status sale">En venta</span>
           </div>
         </div>
 
