@@ -3,8 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Itzel Ortiz — Desarrolladora Full Stack</title>
-  <meta name="description" content="Itzel Ortiz, desarrolladora Full Stack e Ingeniera en Sistemas desde Oaxaca, México. Apps web y móviles con Laravel, Node.js, React, Next.js y React Native." />
+  <title>Itzel Ortiz — Desarrolladora Full Stack Jr</title>
+  <meta name="description" content="Desarrolladora Full Stack Jr en Oaxaca. Apps web y móviles con Laravel/PHP, Node.js, React, Next.js y React Native. Medalla de Plata SOLACYT 2026." />
+  <meta name="author" content="Itzel Guadalupe Ortiz Barroso" />
+  <link rel="canonical" href="https://itzelortix.github.io/Portfolio/" />
+  <meta property="og:title" content="Itzel Ortiz — Desarrolladora Full Stack Jr" />
+  <meta property="og:description" content="Proyectos web y móviles: Manos que hablan (Medalla de Plata SOLACYT), Xitro, cotizadores y sistemas administrativos." />
+  <meta property="og:image" content="https://itzelortix.github.io/Portfolio/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://itzelortix.github.io/Portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_MX" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Itzel Ortiz — Desarrolladora Full Stack Jr" />
+  <meta name="twitter:description" content="Proyectos web y móviles: Manos que hablan (Medalla de Plata SOLACYT), Xitro, cotizadores y sistemas administrativos." />
+  <meta name="twitter:image" content="https://itzelortix.github.io/Portfolio/og.png" />
   <meta name="theme-color" content="#4d6fc4" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230e1424'/><path d='M6 23l6-8 4 5 3-4 7 7z' fill='%23ffffff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -404,8 +418,19 @@
   .svc .tags-light { margin-top: auto; padding-top: 8px; }
 
   /* ── Experience ─────────────────────────────────────────── */
-  .xp-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
-  .xp-col { display: grid; gap: 18px; align-content: start; }
+  .xp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+
+  .others { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .other { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, transform .35s var(--ease); }
+  .other:hover { border-color: #cfd3de; transform: translateY(-3px); }
+  .other img, .other-ico { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top left; border-bottom: 1px solid var(--line); }
+  .other-ico { display: grid; place-items: center; background: linear-gradient(165deg, #6b86d8, #1a2350); color: #fff; }
+  .other-ico svg { width: 52px; height: 52px; }
+  .other-b { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .other-b h3 { font-size: 16px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+  .other-b p { font-size: 14px; color: var(--ink-2); }
+  .other-b .tags-light { margin-top: auto; padding-top: 6px; }
+  .other-b .tags-light span { font-size: 11px; padding: 4px 10px; }
   .xp-card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; transition: border-color .3s; }
   .xp-card:hover { border-color: #cfd3de; }
   .xp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
@@ -474,7 +499,7 @@
 
   footer { padding: 40px 0 48px; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--ink-3); }
-  .foot nav { display: flex; gap: 22px; }
+  .foot nav { display: flex; gap: 8px 22px; flex-wrap: wrap; }
   .foot a:hover { color: var(--ink); }
 
   /* ── Responsive ─────────────────────────────────────────── */
@@ -487,7 +512,8 @@
     .award-band { grid-template-columns: auto 1fr; }
     .diploma { grid-column: 1 / -1; justify-self: center; }
     .svc-grid { grid-template-columns: 1fr; }
-    .xp-grid { grid-template-columns: 1fr; }
+    .xp-two { grid-template-columns: 1fr; }
+    .others { grid-template-columns: 1fr 1fr; }
     .contact { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
@@ -507,6 +533,7 @@
     #servicios { margin: 0 8px; border-radius: 28px; }
     .contact { border-radius: 28px; }
     .cf-2 { grid-template-columns: 1fr; }
+    .others { grid-template-columns: 1fr; }
     form.cf { padding: 22px; }
     .pm-body { padding: 24px 22px 26px; }
     .pm-media { padding: 18px 18px 0; }
@@ -529,11 +556,11 @@
         Itzel Ortiz
       </a>
       <nav class="nav-links" aria-label="Principal">
-        <a href="#proyectos">Proyectos <span class="badge">8</span></a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos <span class="badge">5</span></a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#servicios">Servicios</a>
-        <a href="#experiencia">Experiencia</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#formacion">Formación</a>
       </nav>
       <a href="#contacto" class="nav-cta">
         <span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -544,10 +571,11 @@
   </header>
 
   <div class="sheet" id="sheet" aria-hidden="true">
+    <a href="#experiencia">Experiencia</a>
     <a href="#proyectos">Proyectos</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#servicios">Servicios</a>
-    <a href="#experiencia">Experiencia</a>
+    <a href="#formacion">Formación</a>
     <a href="#contacto"><em>Hablemos →</em></a>
   </div>
 
@@ -600,7 +628,7 @@
     </div>
 
     <div class="hero-bottom">
-      <p>Soy <b>Itzel Ortiz</b>, desarrolladora Full Stack e Ingeniera en Sistemas. Construyo apps web y móviles con Laravel, Node.js, React y React Native — claras, rápidas y pensadas para quien las usa.</p>
+      <p>Soy <b>Itzel Ortiz</b>, desarrolladora Full Stack Jr e Ingeniera en Sistemas Computacionales. Construyo apps web y móviles con Laravel, Node.js, React y React Native — claras, rápidas y pensadas para quien las usa.</p>
       <div class="hero-actions">
         <a href="#proyectos" class="btn btn-white">Ver mis proyectos</a>
         <a href="#contacto" class="btn btn-glass">Hablemos</a>
@@ -608,8 +636,40 @@
     </div>
   </section>
 
+  <!-- ── Experience ──────────────────────────────────────── -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow reveal">Trayectoria</span>
+        <h2 class="h2 reveal">Experiencia <em>profesional</em></h2>
+      </div>
+      <div class="xp-two">
+        <article class="xp-card reveal">
+          <div class="xp-top">
+            <div><div class="xp-co">Sarusa</div><div class="xp-role">Programadora Web · Oaxaca de Juárez</div></div>
+            <span class="when now">Ago 2026 — Actualidad</span>
+          </div>
+          <ul>
+            <li>Desarrollo, mantenimiento y depuración de sistemas en producción con PHP, JavaScript y MySQL.</li>
+            <li>Desarrollé una app de auditoría de inventarios con escaneo de productos para agilizar los conteos físicos.</li>
+          </ul>
+        </article>
+        <article class="xp-card reveal" style="transition-delay:.08s">
+          <div class="xp-top">
+            <div><div class="xp-co">InToGlobe</div><div class="xp-role">Desarrolladora de Software (Residencia Profesional) · Oaxaca de Juárez</div></div>
+            <span class="when now">2026 — Actualidad</span>
+          </div>
+          <ul>
+            <li>Desarrollo de <b>Nexora</b>, sistema de administración para proveedores de internet inalámbrico (WISP).</li>
+            <li>Infraestructura y gestión de nodos; puntos de acceso con corte y restablecimiento automático del servicio.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Projects ────────────────────────────────────────── -->
-  <section id="proyectos">
+  <section id="proyectos" style="padding-top:40px">
     <div class="wrap sec-head center">
       <span class="eyebrow reveal">Mi trabajo</span>
       <h2 class="h2 reveal">Proyectos <em>que resuelven</em><br>problemas reales</h2>
@@ -621,12 +681,11 @@
       <button class="round ghost" id="prev" aria-label="Proyecto anterior">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
       </button>
-      <div class="car-label" aria-live="polite"><span id="car-title">—</span><small id="car-count">1 / 8</small></div>
+      <div class="car-label" aria-live="polite"><span id="car-title">—</span><small id="car-count">1 / 5</small></div>
       <button class="round" id="next" aria-label="Siguiente proyecto">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </div>
-    <p class="car-note wrap">Varios de estos sistemas pueden adaptarse a tu negocio. <a href="#contacto">Pregúntame cómo →</a></p>
   </section>
 
   <dialog class="pm" id="pm" aria-labelledby="pm-title"></dialog>
@@ -636,7 +695,7 @@
     <div class="wrap">
       <div class="about-head">
         <div class="reveal"><span class="eyebrow">Sobre mí</span></div>
-        <p class="reveal">Ingeniera en Sistemas por el TecNM Campus Oaxaca y Programadora Web en Sarusa. <span class="mute">Me gusta entender el problema antes de escribir código: diseño la base de datos, construyo la API y cuido cada detalle de la interfaz.</span></p>
+        <p class="reveal">Ingeniera en Sistemas Computacionales por el TecNM Campus Oaxaca y Programadora Web en Sarusa. <span class="mute">Me gusta entender el problema antes de escribir código: diseño la base de datos, construyo la API y cuido cada detalle de la interfaz.</span></p>
       </div>
 
       <div class="bento">
@@ -652,7 +711,7 @@
         <article class="tile tile-photo reveal" style="transition-delay:.08s">
           <img src="itzel%20foto.jpeg" alt="Itzel Ortiz" loading="lazy">
           <div class="glass-top">Hola, soy Itzel</div>
-          <div class="cap"><b>Itzel Ortiz</b>Full Stack · Oaxaca, México</div>
+          <div class="cap"><b>Itzel Ortiz</b>Full Stack Jr · Oaxaca de Juárez, México</div>
         </article>
 
         <article class="tile tile-soft reveal" style="transition-delay:.16s">
@@ -681,8 +740,8 @@
         </svg>
         <div class="award-txt">
           <span class="award-k">Reconocimiento · Agosto 2026</span>
-          <h3>Medalla de Plata en el Reto Iberoamericano <em>EMPRENDAY</em></h3>
-          <p>Otorgada por SOLACYT (Temporada 8) a <b>Manos que hablan</b>, proyecto en equipo del Instituto Tecnológico de Oaxaca.</p>
+          <h3>Medalla de Plata — Reto Iberoamericano de Proyectos Educativos <em>EMPRENDAY</em></h3>
+          <p>Temporada 8, SOLACYT (agosto 2026), con el proyecto <b>Manos que hablan</b>.</p>
         </div>
         <button class="diploma" id="diploma" aria-label="Ver reconocimiento completo">
           <img src="diploma%20emprenday.jpeg" alt="Reconocimiento Plata EMPRENDAY 2026" loading="lazy">
@@ -692,7 +751,7 @@
 
       <div class="stats">
         <div class="stat reveal"><strong>2019</strong><span>Programando desde</span></div>
-        <div class="stat reveal" style="transition-delay:.06s"><strong>8</strong><span>Proyectos construidos</span></div>
+        <div class="stat reveal" style="transition-delay:.06s"><strong>2</strong><span>Puestos actuales</span></div>
         <div class="stat reveal" style="transition-delay:.12s"><strong>Web <em>+</em> Móvil</strong><span>De punta a punta</span></div>
         <div class="stat reveal" style="transition-delay:.18s"><strong><em>Plata</em></strong><span>Reto iberoamericano 2026</span></div>
       </div>
@@ -716,7 +775,7 @@
         <article class="svc reveal" style="transition-delay:.08s">
           <span class="svc-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
           <h3>Apps móviles y PWA</h3>
-          <p>Una sola base de código para iOS, Android y web, con notificaciones push y funcionamiento sin conexión.</p>
+          <p>Una sola base de código para iOS, Android y web, con notificaciones push.</p>
           <div class="tags-light"><span>React Native</span><span>Expo</span><span>PWA</span></div>
         </article>
         <article class="svc reveal" style="transition-delay:.16s">
@@ -729,60 +788,77 @@
     </div>
   </section>
 
-  <!-- ── Experience ──────────────────────────────────────── -->
-  <section id="experiencia">
+  <!-- ── Education & certs ───────────────────────────────── -->
+  <section id="formacion">
     <div class="wrap">
       <div class="sec-head center">
-        <span class="eyebrow reveal">Trayectoria</span>
-        <h2 class="h2 reveal">Experiencia <em>y formación</em></h2>
+        <span class="eyebrow reveal">Formación</span>
+        <h2 class="h2 reveal">Educación <em>y certificaciones</em></h2>
       </div>
-      <div class="xp-grid">
-        <div class="xp-col">
-          <article class="xp-card reveal">
-            <div class="xp-top">
-              <div><div class="xp-co">Sarusa</div><div class="xp-role">Programadora Web</div></div>
-              <span class="when now">Ago 2026 — Hoy</span>
-            </div>
-            <ul>
-              <li>Desarrollo, mantenimiento y depuración de sistemas en producción con PHP, JavaScript y MySQL.</li>
-              <li>Desarrollé una app de auditoría de inventarios con escaneo de productos para agilizar los conteos físicos.</li>
-            </ul>
-          </article>
-          <article class="xp-card reveal">
-            <div class="xp-top">
-              <div><div class="xp-co">InToGlobe</div><div class="xp-role">Desarrolladora de Software · Residencia Profesional</div></div>
-              <span class="when now">2026 — Hoy</span>
-            </div>
-            <ul>
-              <li>Desarrollo de <b>Nexora</b>, sistema de administración para proveedores de internet inalámbrico (WISP).</li>
-              <li>Infraestructura y nodos: puntos de acceso con corte y restablecimiento automático del servicio.</li>
-            </ul>
-          </article>
-        </div>
+      <div class="xp-two">
+        <article class="xp-card reveal">
+          <p class="mini-h">Educación</p>
+          <div class="edu"><div><b>Ingeniería en Sistemas Computacionales</b><span>TecNM Campus Oaxaca</span></div><time>2022 — 2026</time></div>
+          <div class="edu"><div><b>Técnico en Programación</b><span>CECyTE Oaxaca</span></div><time>2019 — 2022</time></div>
+          <p class="mini-h" style="margin-top:28px">Premios</p>
+          <div class="edu"><div><b>Medalla de Plata — Reto Iberoamericano de Proyectos Educativos EMPRENDAY</b><span>Temporada 8, SOLACYT, con el proyecto Manos que hablan</span></div><time>Ago 2026</time></div>
+        </article>
+        <article class="xp-card reveal" style="transition-delay:.08s">
+          <p class="mini-h">Certificaciones</p>
+          <div class="cert">
+            <b>Ciberseguridad de Google</b>
+            <span>Google · 2024 — 2025</span>
+            <div class="tags-light"><span>Ciberseguridad</span><span>Redes</span><span>Gestión de riesgos</span><span>Automatización con Python</span></div>
+          </div>
+          <div class="cert">
+            <b>Idiomas</b>
+            <span>Español nativo · Inglés intermedio</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-        <div class="xp-col">
-          <article class="xp-card reveal">
-            <p class="mini-h">Educación</p>
-            <div class="edu"><div><b>Ing. en Sistemas Computacionales</b><span>TecNM, Campus Oaxaca</span></div><time>2022 — 2026</time></div>
-            <div class="edu"><div><b>Técnico en Programación</b><span>CECyTE Oaxaca</span></div><time>2019 — 2022</time></div>
-          </article>
-          <article class="xp-card reveal">
-            <p class="mini-h">Certificaciones</p>
-            <div class="cert">
-              <b>Ciberseguridad de Google</b>
-              <span>Certificado profesional · 2024 — 2025</span>
-              <div class="tags-light"><span>Fundamentos</span><span>Redes y seguridad</span><span>Gestión de riesgos</span><span>Automatización con Python</span></div>
-            </div>
-            <div class="cert">
-              <b>Marketing Digital y E-commerce</b>
-              <span>Google · 2023</span>
-            </div>
-            <div class="cert">
-              <b>Idiomas</b>
-              <span>Español nativo · Inglés intermedio</span>
-            </div>
-          </article>
-        </div>
+  <!-- ── Other projects ──────────────────────────────────── -->
+  <section id="otros" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head center" style="margin-bottom:40px">
+        <span class="eyebrow reveal">Archivo</span>
+        <h2 class="h2 reveal" style="font-size:clamp(30px,3.6vw,44px)">Otros <em>proyectos</em></h2>
+      </div>
+      <div class="others">
+        <article class="other reveal">
+          <img src="Motif.png" alt="Captura de Motif" loading="lazy">
+          <div class="other-b">
+            <h3>Motif · Cotizador para proyectos de obra</h3>
+            <p>Asistente virtual paso a paso, catálogo de insumos y materiales, cálculo automático de costos y cotizaciones en PDF.</p>
+            <div class="tags-light"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>TCPDF</span></div>
+          </div>
+        </article>
+        <article class="other reveal" style="transition-delay:.06s">
+          <img src="Medicit.jpeg" alt="Captura de Medicit" loading="lazy">
+          <div class="other-b">
+            <h3>Medicit · Agenda médica para consultorios</h3>
+            <p>Citas por médico con validación de disponibilidad, historial de pacientes y recordatorios automáticos.</p>
+            <div class="tags-light"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+          </div>
+        </article>
+        <article class="other reveal" style="transition-delay:.12s">
+          <div class="other-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/></svg></div>
+          <div class="other-b">
+            <h3>Plataforma de Gestión de Concursos</h3>
+            <p>Registro de participantes, asignación de jueces por categoría y constancias en PDF.</p>
+            <div class="tags-light"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>TCPDF</span></div>
+          </div>
+        </article>
+        <article class="other reveal" style="transition-delay:.18s">
+          <img src="Ambulancias.png" alt="Captura del sistema de ambulancias" loading="lazy">
+          <div class="other-b">
+            <h3>Sistema de Renta y Control de Ambulancias</h3>
+            <p>Disponibilidad de unidades, servicios de renta, historial de traslados y gastos operativos por vehículo.</p>
+            <div class="tags-light"><span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -794,12 +870,13 @@
         <div>
           <span class="eyebrow">Contacto</span>
           <h2 class="h2">¿Tienes un proyecto <em>en mente?</em></h2>
-          <p class="lead">Cuéntame qué necesitas y te respondo en menos de 24 horas. Abierta a proyectos freelance, colaboraciones y oportunidades laborales.</p>
+          <p class="lead">Cuéntame qué necesitas. Abierta a proyectos freelance, colaboraciones y oportunidades laborales.</p>
           <div class="links">
             <a class="link-row" href="mailto:itzel.ortixx@gmail.com"><div><small>Email</small><span>itzel.ortixx@gmail.com</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             <a class="link-row" href="https://wa.me/529514119974" target="_blank" rel="noopener"><div><small>WhatsApp</small><span>+52 951 411 9974</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-            <a class="link-row" href="https://linkedin.com/in/itzel-ortiz-dev" target="_blank" rel="noopener"><div><small>LinkedIn</small><span>in/itzel-ortiz-dev</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="link-row" href="https://www.linkedin.com/in/itzel-ortiz-dev" target="_blank" rel="noopener"><div><small>LinkedIn</small><span>in/itzel-ortiz-dev</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
             <a class="link-row" href="https://github.com/ItzelOrtix" target="_blank" rel="noopener"><div><small>GitHub</small><span>ItzelOrtix</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a class="link-row" href="https://www.instagram.com/ortixdev/" target="_blank" rel="noopener"><div><small>Instagram</small><span>@ortixdev</span></div><span class="circle-arrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
           </div>
         </div>
 
@@ -818,7 +895,6 @@
               <option>Sistema web a medida</option>
               <option>App móvil o PWA</option>
               <option>API o automatización</option>
-              <option>Adaptar uno de tus proyectos</option>
               <option>Oportunidad laboral</option>
               <option>Otro</option>
             </select>
@@ -832,11 +908,13 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© <span id="yr">2026</span> Itzel Ortiz · Hecho en Oaxaca, México</span>
+      <span>© 2026 Itzel Ortiz · Oaxaca de Juárez, Oaxaca, México</span>
       <nav aria-label="Pie de página">
-        <a href="#proyectos">Proyectos</a>
-        <a href="https://linkedin.com/in/itzel-ortiz-dev" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:itzel.ortixx@gmail.com">Email</a>
+        <a href="https://wa.me/529514119974" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/itzel-ortiz-dev" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/ItzelOrtix" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/ortixdev/" target="_blank" rel="noopener">Instagram</a>
       </nav>
     </div>
   </footer>
@@ -844,83 +922,85 @@
   <script>
   /* ── Project data ───────────────────────────────────────── */
   const ICONS = {
-    trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>'
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'
   };
 
   const PROJECTS = [
     {
       title: 'Manos que hablan', chip: 'Web + Móvil', c1: '#2bb0a0', c2: '#14365e',
-      img: 'reconocimiento de señas principal.jpeg', pos: '50% 60%', award: 'Medalla de Plata',
+      img: 'reconocimiento de señas principal.jpeg', pos: '50% 60%', award: 'Medalla de Plata SOLACYT 2026',
       gallery: ['mano interactiva.jpeg', 'reconocimiento de señas principal.jpeg'],
-      short: 'App para aprender Lengua de Señas Mexicana, con reconocimiento por cámara y una mano 3D que traduce texto a señas.',
-      long: 'Aplicación web y móvil para aprender Lengua de Señas Mexicana. Reconoce señas con la cámara del dispositivo y traduce texto a señas con un modelo de mano en 3D. Ganó la Medalla de Plata en el Reto Iberoamericano EMPRENDAY de SOLACYT (2026).',
-      points: ['Mis aportaciones: rediseño completo de la interfaz.', 'Modelo de mano 3D que traduce texto a señas.', 'Reconocimiento de señas por cámara.'],
-      stack: ['React Native (Expo)', 'Django REST Framework', 'MySQL', '3D']
+      short: 'App web y móvil para aprender Lengua de Señas Mexicana, con reconocimiento por cámara y mano 3D que traduce texto a señas.',
+      long: 'App web y móvil para aprender Lengua de Señas Mexicana. Reconocimiento de señas en tiempo real por cámara y mano 3D interactiva que traduce texto a señas.',
+      points: [
+        'Mis aportaciones: rediseño completo de la interfaz y modelo de mano 3D.',
+        'Medalla de Plata en el Reto Iberoamericano de Proyectos Educativos EMPRENDAY Temporada 8, SOLACYT (agosto 2026).'
+      ],
+      stack: ['React Native (Expo)', 'Django REST Framework', 'MySQL']
     },
     {
       title: 'Xitro', chip: 'PWA + App', c1: '#7b6cf6', c2: '#1d1a4d',
-      img: 'Xitro.jpeg', phone: 'Xitro movil.png',
-      short: 'Finanzas personales en web y móvil, con asistente de IA, gráficas, notificaciones push y reportes en PDF.',
-      long: 'PWA y app móvil para llevar el control de tus finanzas personales desde cualquier dispositivo. Tus movimientos se sincronizan entre web y móvil, con gráficas por periodo y reportes exportables.',
-      points: ['Monorepo con Next.js (web), React Native/Expo (móvil) y API en Express + Prisma.', 'Asistente con IA para analizar tus gastos.', 'Notificaciones push, gráficas y reportes en PDF.'],
-      stack: ['Next.js', 'React Native', 'Express', 'Prisma', 'IA']
+      img: 'Xitro.jpeg', phone: 'xitro-movil.png',
+      demo: 'https://xitroweb.up.railway.app/',
+      short: 'PWA y app móvil de finanzas personales, con asistente con IA, notificaciones push, gráficas y reportes en PDF.',
+      long: 'PWA y app móvil de finanzas personales.',
+      points: [
+        'Asistente con IA, notificaciones push, gráficas y reportes en PDF.',
+        'Monorepo: Next.js (web), React Native/Expo (móvil) y API en Express + Prisma.'
+      ],
+      stack: ['Next.js', 'React Native (Expo)', 'Express', 'Prisma']
     },
     {
-      title: 'Cotizador de riego', chip: 'Web B2B', c1: '#3fb37f', c2: '#123c3a',
+      title: 'Cotizador para empresas de riego', chip: 'Web', c1: '#3fb37f', c2: '#123c3a',
       img: 'cotizador riego.png', pos: '75% 0%',
-      short: 'Genera cotizaciones profesionales en PDF y Excel a partir de un catálogo de productos, en segundos.',
-      long: 'Herramienta para empresas de sistemas de riego: arma cotizaciones a partir del catálogo de productos y las exporta en PDF y Excel listas para enviar al cliente.',
-      points: ['Generación de cotizaciones en PDF y Excel.', 'Gestión de catálogo de productos.', 'Frontend en React + Vite + Tailwind; API en Express + TypeScript.'],
-      stack: ['React', 'Vite', 'Tailwind', 'Express + TS', 'Supabase']
+      short: 'Cotizaciones en PDF y Excel a partir de un catálogo de productos, con cálculo automático.',
+      long: 'Cotizaciones en PDF y Excel a partir de un catálogo de productos, con cálculo automático.',
+      points: [
+        'Generación de cotizaciones en PDF y Excel.',
+        'Catálogo de productos con cálculo automático.',
+        'Frontend en React, Vite y Tailwind; API en Express + TypeScript con Supabase.'
+      ],
+      stack: ['React', 'Vite', 'Tailwind', 'Express + TypeScript', 'Supabase']
     },
     {
       title: 'Agenda para estéticas', chip: 'Web', c1: '#e7799a', c2: '#4a1d3a',
       img: 'Estetica.png',
-      short: 'Agenda en tiempo real con recordatorios automáticos por WhatsApp para salones y estéticas.',
-      long: 'Tu salón siempre organizado: registra citas, asigna estilistas según disponibilidad, define servicios con duración y precio, y notifica a tus clientes automáticamente.',
-      points: ['Recordatorios de citas por WhatsApp (Twilio).', 'Agenda en tiempo real con Socket.io.', 'Autenticación con JWT y base de datos PostgreSQL.'],
-      stack: ['Node.js', 'Express', 'PostgreSQL', 'Socket.io', 'Twilio']
+      short: 'Citas con recordatorios automáticos por WhatsApp y agenda en tiempo real.',
+      long: 'Citas con recordatorios automáticos por WhatsApp y agenda en tiempo real.',
+      points: [
+        'Recordatorios automáticos por WhatsApp con Twilio.',
+        'Agenda en tiempo real con Socket.io.',
+        'API en Node.js/Express con PostgreSQL y autenticación JWT.'
+      ],
+      stack: ['Node.js/Express', 'PostgreSQL', 'Twilio', 'Socket.io', 'JWT']
     },
     {
-      title: 'Motif', chip: 'Cotizador de obra', c1: '#f0a25a', c2: '#4a2a17',
-      img: 'Motif.png',
-      short: 'Cotizaciones de obra con asistente virtual, catálogo de insumos y cálculo automático de costos.',
-      long: 'Deja de elaborar cotizaciones a mano. Motif guía al usuario paso a paso con un asistente virtual, gestiona el catálogo de insumos y materiales, calcula costos automáticamente y genera documentos listos para entregar.',
-      points: ['Asistente virtual paso a paso.', 'Catálogo de insumos y materiales.', 'Documentos PDF profesionales.'],
-      stack: ['Laravel', 'PHP', 'MySQL', 'IA', 'PDF']
-    },
-    {
-      title: 'Medicit', chip: 'Agenda médica', c1: '#4ea8e8', c2: '#0f2f55',
-      img: 'Medicit.jpeg',
-      short: 'Agenda para consultorios y clínicas: citas por médico, disponibilidad en tiempo real e historial de pacientes.',
-      long: 'Digitaliza la agenda de tu consultorio o clínica. Medicit gestiona las citas de todos tus médicos, valida disponibilidad, guarda el historial de cada paciente y envía recordatorios para reducir ausencias.',
-      points: ['Citas por médico con validación de disponibilidad.', 'Historial completo de pacientes.', 'Recordatorios automáticos.'],
-      stack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap']
-    },
-    {
-      title: 'Control de ambulancias', chip: 'A medida', c1: '#e86a5e', c2: '#3d1418',
-      img: 'Ambulancias.png',
-      short: 'Renta y control de unidades: disponibilidad, historial de traslados y gastos operativos por vehículo.',
-      long: 'Sistema desarrollado a medida para una empresa de servicios médicos de emergencia. Controla la disponibilidad de cada unidad, registra servicios de renta, guarda el historial de traslados y reporta gastos por vehículo.',
-      points: ['Disponibilidad de unidades en tiempo real.', 'Historial de traslados y servicios.', 'Reportes de gastos operativos por vehículo.'],
-      stack: ['Laravel', 'PHP', 'MySQL', 'Bootstrap']
-    },
-    {
-      title: 'Gestión de concursos', chip: 'Instituciones', c1: '#6b86d8', c2: '#1a2350',
-      icon: 'trophy',
-      short: 'Registra participantes, asigna jueces por categoría y genera constancias en PDF con un clic.',
-      long: 'Administra concursos de principio a fin desde un solo panel. Ideal para instituciones educativas, organizaciones culturales y dependencias de gobierno.',
-      points: ['Registro de participantes y categorías.', 'Asignación de jueces.', 'Constancias oficiales en PDF con un clic.'],
-      stack: ['Laravel', 'PHP', 'MySQL', 'TCPDF']
+      title: 'Gestión de Correspondencia', chip: 'TecNM Oaxaca', c1: '#5b7bd5', c2: '#16224a',
+      full: 'Sistema de Gestión de Correspondencia – Instituto Tecnológico de Oaxaca',
+      img: 'correspondencia-ito.png', icon: 'mail',
+      short: 'Control de la correspondencia oficial del Instituto Tecnológico de Oaxaca, con exportación a PDF y Excel.',
+      long: 'Sistema para el control de la correspondencia oficial del Instituto Tecnológico de Oaxaca, con exportación a PDF y Excel.',
+      points: [
+        'Control de la correspondencia oficial.',
+        'Exportación a PDF y Excel.',
+        'Frontend en React y Vite; API en Express + Sequelize/MySQL; Swagger, Jest y Docker.'
+      ],
+      stack: ['React', 'Vite', 'Express', 'Sequelize', 'MySQL', 'Swagger', 'Jest', 'Docker']
     }
   ];
 
   const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const src = f => esc(encodeURI(f));
-  const media = p => p.img
-    ? `<img class="shot" src="${src(p.img)}" alt="Captura de ${esc(p.title)}" loading="lazy" draggable="false"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` +
+  const cover = p => `<div class="cover-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.icon]}</svg></div>`;
+  // If a project's screenshot is missing (e.g. not uploaded yet), fall back to its icon cover
+  const media = (p, i) => p.img
+    ? `<img class="shot" src="${src(p.img)}" alt="Captura de ${esc(p.title)}" loading="lazy" draggable="false"${p.icon ? ` data-fallback="${i}"` : ''}${p.pos ? ` style="object-position:${p.pos}"` : ''}>` +
       (p.phone ? `<img class="phone" src="${src(p.phone)}" alt="" loading="lazy" draggable="false">` : '')
-    : `<div class="cover-ico"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ICONS[p.icon]}</svg></div>`;
+    : cover(p);
+  const guard = root => root.querySelectorAll('img[data-fallback]').forEach(img => {
+    const swap = () => { img.outerHTML = cover(PROJECTS[img.dataset.fallback]); };
+    if (img.complete && !img.naturalWidth) swap(); else img.addEventListener('error', swap, { once: true });
+  });
 
   /* ── Carousel ───────────────────────────────────────────── */
   const stage = document.getElementById('stage');
@@ -930,7 +1010,7 @@
   stage.innerHTML = PROJECTS.map((p, i) => `
     <article class="pcard" data-i="${i}" style="--c1:${p.c1};--c2:${p.c2}" aria-label="${esc(p.title)}">
       ${p.award ? `<span class="award">🥈 ${esc(p.award)}</span>` : ''}
-      <div class="pcard-media">${media(p)}</div>
+      <div class="pcard-media">${media(p, i)}</div>
       <div class="pcard-body">
         <div class="pcard-top"><h3>${esc(p.title)}</h3><span class="chip-dark">${esc(p.chip)}</span></div>
         <p>${esc(p.short)}</p>
@@ -939,6 +1019,7 @@
       </div>
     </article>`).join('');
 
+  guard(stage);
   const cards = [...stage.children];
 
   function layout() {
@@ -1002,20 +1083,22 @@
     pm.innerHTML = `
       <div class="pm-media">
         <button class="pm-close" aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-        ${p.gallery ? `<img class="shot" src="${src(p.gallery[0])}" alt="Captura de ${esc(p.title)}">` : media(p)}
+        ${p.gallery ? `<img class="shot" src="${src(p.gallery[0])}" alt="Captura de ${esc(p.title)}">` : media(p, i)}
       </div>
       <div class="pm-body">
         <span class="pm-kicker">${esc(p.chip)}${p.award ? ' · ' + esc(p.award) : ''}</span>
-        <h3 id="pm-title">${esc(p.title)}</h3>
+        <h3 id="pm-title">${esc(p.full || p.title)}</h3>
         <p>${esc(p.long)}</p>
         <ul>${p.points.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
         ${p.gallery ? `<div class="pm-gallery">${p.gallery.slice(1).map(g => `<img src="${src(g)}" alt="Captura de ${esc(p.title)}" loading="lazy">`).join('')}</div>` : ''}
         <div class="tags-light">${p.stack.map(t => `<span>${esc(t)}</span>`).join('')}</div>
         <div class="pm-actions">
-          <a href="#contacto" class="btn btn-dark" data-close>Quiero algo así</a>
+          ${p.demo ? `<a href="${esc(p.demo)}" class="btn btn-dark" target="_blank" rel="noopener">Ver demo ↗</a>` : ''}
+          <a href="#contacto" class="btn ${p.demo ? 'btn-line' : 'btn-dark'}" data-close>Quiero algo así</a>
           <button class="btn btn-line" data-close>Cerrar</button>
         </div>
       </div>`;
+    guard(pm);
     pm.showModal();
   }
   document.getElementById('diploma').onclick = () => {
@@ -1029,8 +1112,7 @@
     pm.showModal();
   };
   pm.addEventListener('click', e => {
-    if (e.target === pm || e.target.closest('.pm-close, [data-close]')) pm.close();
-  });
+    if (e.target === pm || e.target.closest('.pm-close, [data-close]')) pm.close();  });
 
   /* ── Nav ────────────────────────────────────────────────── */
   const nav = document.getElementById('nav');
@@ -1071,7 +1153,6 @@
   }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* ── Contact form (Formspree) ───────────────────────────── */
   const cf = document.getElementById('cf');
