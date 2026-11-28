@@ -177,6 +177,30 @@
   .hero-bottom p { max-width: 520px; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,.88); }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
+  /* Hero intro animation (only "from" keyframes, so reduced-motion lands on the final state) */
+  @keyframes heroUp   { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes heroLine { from { opacity: 0; transform: translateY(.45em); filter: blur(10px); } }
+  @keyframes mtnRise  { from { transform: translateY(var(--rise, 120px)); } }
+  @keyframes glowIn   { from { opacity: 0; } }
+  @keyframes glowBreath { 50% { opacity: .78; } }
+  @keyframes livePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(62,224,143,.55); } 70% { box-shadow: 0 0 0 9px rgba(62,224,143,0); } }
+
+  .hero-sky-glow { animation: glowIn 1.6s ease-out backwards, glowBreath 9s ease-in-out 1.6s infinite; }
+  .hero .cloud   { animation: drift 40s linear infinite alternate, glowIn 2.4s ease-out .4s backwards; }
+  .mtn g > path  { animation: mtnRise 1.6s cubic-bezier(.2,.75,.2,1) backwards; }
+  .mtn g:nth-of-type(1) > path { --rise: 70px;  animation-delay: .05s; }
+  .mtn g:nth-of-type(2) > path { --rise: 130px; animation-delay: .2s; }
+  .mtn g:nth-of-type(3) > path { --rise: 190px; animation-delay: .35s; }
+  .pill-glass    { animation: heroUp .8s cubic-bezier(.2,.7,.2,1) .35s backwards; }
+  .dot-live      { animation: livePulse 2.2s ease-out 1.2s infinite; }
+  .hero h1 .l    { animation: heroLine 1s cubic-bezier(.2,.7,.2,1) backwards; }
+  .hero h1 .l:nth-child(1) { animation-delay: .5s; }
+  .hero h1 .l:nth-child(2) { animation-delay: .68s; }
+  .hero-bottom p { animation: heroUp .9s cubic-bezier(.2,.7,.2,1) .95s backwards; }
+  .hero-actions .btn { animation: heroUp .8s cubic-bezier(.2,.7,.2,1) backwards; }
+  .hero-actions .btn:nth-child(1) { animation-delay: 1.1s; }
+  .hero-actions .btn:nth-child(2) { animation-delay: 1.2s; }
+
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 10px;
     padding: 15px 30px; border-radius: 99px;
@@ -583,7 +607,7 @@
   <section class="hero" id="inicio" style="padding:0">
     <div class="hero-sky-glow" aria-hidden="true"></div>
     <div class="cloud" style="width:420px;height:90px;top:18%;left:-4%" aria-hidden="true"></div>
-    <div class="cloud" style="width:360px;height:70px;top:30%;right:2%;animation-duration:55s" aria-hidden="true"></div>
+    <div class="cloud" style="width:360px;height:70px;top:30%;right:2%;animation-duration:55s,2.4s" aria-hidden="true"></div>
 
     <!-- Sierra silhouette -->
     <svg class="mtn" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
