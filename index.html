@@ -1066,7 +1066,27 @@
     document.getElementById('car-title').textContent = PROJECTS[active].title;
     document.getElementById('car-count').textContent = `${active + 1} / ${n}`;
   }
-  const go = d => { active = (active + d + n) % n; layout(); };
+  const go = d => { active = (active + d + n) % n; layout(); restart(); };
+
+  // Autoplay: advances every 5 s; pauses on hover/focus, while the modal is open,
+  // when the carousel is off screen or the tab is hidden, and with reduced motion
+  const AUTO_MS = 5000;
+  const carousel = stage.closest('section');
+  let timer = null, hovering = false, visible = false;
+  const canPlay = () => visible && !hovering && !document.hidden &&
+    !document.getElementById('pm').open && !(carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible')) &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function restart() {
+    clearInterval(timer);
+    timer = canPlay() ? setInterval(() => { if (canPlay()) { active = (active + 1) % n; layout(); } }, AUTO_MS) : null;
+  }
+  carousel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; restart(); } });
+  carousel.addEventListener('pointerleave', () => { hovering = false; restart(); });
+  carousel.addEventListener('focusin', restart);
+  carousel.addEventListener('focusout', () => setTimeout(restart));
+  document.addEventListener('visibilitychange', restart);
+  document.getElementById('pm').addEventListener('close', restart);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: .4 }).observe(stage);
 
   document.getElementById('prev').onclick = () => go(-1);
   document.getElementById('next').onclick = () => go(1);
@@ -1075,7 +1095,7 @@
     const card = e.target.closest('.pcard');
     if (!card) return;
     const i = +card.dataset.i;
-    if (i === active) openModal(i); else { active = i; layout(); }
+    if (i === active) openModal(i); else { active = i; layout(); restart(); }
   });
   addEventListener('keydown', e => {
     if (document.getElementById('pm').open) return;
