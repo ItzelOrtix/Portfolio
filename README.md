@@ -31,3 +31,7 @@ python3 -m http.server 8000
 ## Contacto
 
 [LinkedIn](https://www.linkedin.com/in/itzel-ortiz-dev) · [GitHub](https://github.com/ItzelOrtix) · itzel.ortixx@gmail.com
+
+## Derechos de autor
+
+© 2026 Itzel Ortiz. Todos los derechos reservados. El código y el diseño están publicados para que puedas revisarlos como parte de mi portafolio. No está permitido copiarlos, redistribuirlos ni usarlos, total o parcialmente, sin mi autorización por escrito.
